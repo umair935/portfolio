@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio site of Umair Aslam, Flutter developer and cloud intern.
+Personal portfolio of Umair Aslam, Flutter and cloud developer.
 
 **Live:** https://umair935-portfolio.vercel.app
 
@@ -9,25 +9,35 @@ Personal portfolio site of Umair Aslam, Flutter developer and cloud intern.
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
 
-## About
+## Highlights
 
-A single-page site with sections for experience, skills, projects and contact. It is plain HTML, CSS and JavaScript with no framework and no build step, so it loads fast and deploys as static files.
-
-Features:
-
-- Typewriter hero, scroll-reveal animations and a responsive mobile menu
-- Project cards linking to the GitHub repositories
-- Downloadable résumé (`assets/Umair_Aslam_CV.pdf`)
-- Contact form
+- Hero with a glass lens that follows the pointer and magnifies the name beneath it
+- Project list with filters, a pointer-following preview and a full-screen detail view per project (deep-linkable, e.g. `/#/work/pingboard`, works with the back button)
+- Stack map: pick a tool to see which projects use it
+- Light and dark themes that follow the system setting and remember the visitor's choice
+- Keyboard accessible, respects reduced motion, no layout shift on mobile
+- No framework and no build step: plain HTML, CSS and JavaScript
 
 ## Structure
 
 ```
-index.html    page content and sections
-style.css     layout, theme and animations
-script.js     typewriter, reveal-on-scroll, mobile menu, contact form
-assets/       résumé PDF
+index.html          page markup and static content
+css/style.css       design tokens, layout, themes, animations
+js/data.js          projects and skills, the single place to add or edit work
+js/main.js          lens, project view, filters, stack map, cursor, form
+assets/             résumé PDF, project screenshots, social image
+cv/cv.html          source of the résumé PDF
+404.html            not-found page
+vercel.json         clean URLs, caching and security headers
 ```
+
+## Adding a project
+
+Add an object to `window.PROJECTS` in `js/data.js` with a title, area, summary, problem, solution, features, role and stack. Screenshots go in `assets/img/projects/` as WebP. Every tool listed in a project's `stack` that also appears in `window.SKILLS` is linked automatically in the stack map.
+
+## Updating the résumé
+
+Edit `cv/cv.html`, open it in Chrome, print to PDF (A4, margins default, headers and footers off) and save it as `assets/Umair_Aslam_CV.pdf`.
 
 ## Run locally
 
@@ -38,4 +48,4 @@ python -m http.server 8000
 
 ## Deployment
 
-Hosted on Vercel as a static site. Every push to `main` triggers a new production deploy.
+Static site on Vercel. Every push to `main` deploys to production; other branches get preview URLs.
