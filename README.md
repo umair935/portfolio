@@ -26,7 +26,7 @@ css/style.css       design tokens, layout, themes, animations
 js/data.js          projects and skills, the single place to add or edit work
 js/main.js          lens, project view, filters, stack map, cursor, form
 assets/             résumé PDF, project screenshots, social image
-cv/cv.html          source of the résumé PDF
+cv/build_cv.py      builds the résumé PDF
 404.html            not-found page
 vercel.json         clean URLs, caching and security headers
 ```
@@ -37,7 +37,7 @@ Add an object to `window.PROJECTS` in `js/data.js` with a title, area, summary, 
 
 ## Updating the résumé
 
-Edit `cv/cv.html`, open it in Chrome, print to PDF (A4, margins default, headers and footers off) and save it as `assets/Umair_Aslam_CV.pdf`.
+Edit the content lists in `cv/build_cv.py` and run `python cv/build_cv.py` (needs `reportlab` and the Carlito font). It writes `assets/Umair_Aslam_CV.pdf`.
 
 ## Run locally
 
