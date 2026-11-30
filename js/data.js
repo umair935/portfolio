@@ -83,8 +83,7 @@ window.PROJECTS = [
     role: 'Configured the bucket, distribution and access policies.',
     stack: ['AWS S3', 'AWS CloudFront', 'AWS IAM'],
     diagram: ['Visitor', 'CloudFront', 'S3 bucket'],
-    note: 'Configured in the AWS Console. An infrastructure-as-code version is in progress in cloudfront-deploy-kit.',
-    repo: 'https://github.com/umair935/cloudfront-deploy-kit'
+    note: 'Configured in the AWS Console. An infrastructure-as-code version with Terraform is in progress.'
   },
   {
     slug: 'localjobguard',
