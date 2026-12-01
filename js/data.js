@@ -2,6 +2,50 @@
 // project detail panel and the skill map.
 window.PROJECTS = [
   {
+    slug: 'docker-mcp-lite',
+    title: 'docker-mcp-lite',
+    area: 'cloud',
+    year: '2026',
+    kind: 'Personal project, open source',
+    summary: 'A Model Context Protocol server that lets AI assistants such as Claude inspect Docker containers: list them, read logs, check health and resource usage. Read-only by default, with restarts only for containers you allow.',
+    problem: 'When a container misbehaves, you end up copying docker ps, inspect and log output into a chat by hand. Giving an assistant full Docker access instead is risky, because the Docker socket can control the whole host.',
+    solution: 'A small stdio MCP server with five narrow tools. It talks to the Docker Engine API over the Unix socket using only the Python standard library, hides environment values and secret-looking keys, caps log output, and refuses restarts unless the container is on an allowlist.',
+    features: [
+      'Tools for listing, inspecting, reading logs and checking CPU and memory of containers',
+      'Restart tool gated by a name allowlist that IDs cannot bypass',
+      'Environment values hidden; keys that look like passwords or tokens never shown',
+      'MCP protocol version negotiation, tool annotations and clear tool errors',
+      'No dependencies; runs with pipx or as a Docker image',
+      'Tests against a fake Docker daemon, plus CI that runs every tool against a real daemon'
+    ],
+    role: 'Designed and built the server, the Docker API client, the test daemon and CI.',
+    stack: ['Python', 'Docker', 'MCP', 'GitHub Actions'],
+    diagram: ['AI assistant', 'MCP over stdio', 'docker-mcp-lite', 'Docker socket', 'Containers'],
+    repo: 'https://github.com/umair935/docker-mcp-lite'
+  },
+  {
+    slug: 'khata-split',
+    title: 'Khata Split',
+    area: 'mobile',
+    year: '2026',
+    kind: 'Personal project',
+    summary: 'Offline Flutter app for splitting shared expenses with flatmates, on trips or at dinners in Pakistani rupees, showing who owes whom and the fewest payments that settle the group.',
+    problem: 'Keeping a shared khata in a notebook or chat makes it hard to see who owes whom, and splitting amounts by hand leaves rounding gaps and arguments.',
+    solution: 'Amounts are stored as whole paisa, every split method adds up exactly, and a settle-up step suggests at most n - 1 payments for n people. Payments can be recorded as they are made.',
+    features: [
+      'Groups with members; equal, exact-amount and percentage splits',
+      'Live hint showing each share or what is left to assign',
+      'Balances per person and minimal settle-up suggestions',
+      'Swipe to delete with undo; members in use cannot be removed',
+      'Works fully offline with local storage; light and dark themes',
+      'Unit, storage and widget tests; CI builds the web app and a release APK'
+    ],
+    role: 'Designed and built the app, its splitting and settle-up logic and its tests.',
+    stack: ['Flutter', 'Dart', 'Material 3', 'GitHub Actions'],
+    diagram: ['Expenses', 'Split in paisa', 'Net balances', 'Settle-up payments'],
+    repo: 'https://github.com/umair935/khata-split'
+  },
+  {
     slug: 'pingboard',
     title: 'Pingboard',
     area: 'cloud',
@@ -199,7 +243,7 @@ window.AREAS = { mobile: 'Mobile', cloud: 'Cloud & DevOps', data: 'Data', networ
 window.SKILLS = [
   { group: 'Mobile', items: ['Flutter', 'Dart', 'Firebase', 'REST APIs', 'State management', 'Clean architecture'] },
   { group: 'Cloud & DevOps', items: ['AWS EC2', 'AWS S3', 'AWS CloudFront', 'AWS IAM', 'AWS VPC', 'Azure', 'GCP', 'Docker', 'Docker Compose', 'Nginx', 'Linux', 'Bash', 'SSH', 'GitHub Actions', 'Prometheus', 'Grafana'] },
-  { group: 'Backend & Data', items: ['Python', 'FastAPI', 'Flask', 'PostgreSQL', 'Redis', 'SQLite', 'MySQL', 'Oracle SQL', 'scikit-learn', 'XGBoost', 'Streamlit', 'pytest'] },
+  { group: 'Backend & Data', items: ['Python', 'MCP', 'FastAPI', 'Flask', 'PostgreSQL', 'Redis', 'SQLite', 'MySQL', 'Oracle SQL', 'scikit-learn', 'XGBoost', 'Streamlit', 'pytest'] },
   { group: 'Networking', items: ['Cisco Packet Tracer', 'VLANs', 'OSPF', 'DHCP', 'DNS', 'TCP/IP'] },
   { group: 'Web & tools', items: ['JavaScript', 'HTML & CSS', 'WordPress', 'Git & GitHub', 'C++'] }
 ];
