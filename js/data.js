@@ -2,6 +2,138 @@
 // project detail panel and the skill map.
 window.PROJECTS = [
   {
+    slug: 'ollama-rag-stack',
+    title: 'Ask your documents',
+    area: 'data',
+    year: '2026',
+    kind: 'Personal project, local AI',
+    summary: 'Upload PDFs and notes, ask questions, and get answers with page references from a language model running entirely on your own machine through Ollama.',
+    problem: 'Searching long PDFs for one detail is slow, and pasting private documents into a cloud chatbot is often not allowed.',
+    solution: 'Documents are split into overlapping chunks, embedded with a local Ollama model and stored in SQLite. For each question only the closest passages go to the chat model, which must answer from them and cite them.',
+    features: [
+      'PDF, TXT and Markdown upload from the browser or the API',
+      'Chunking on paragraph and sentence boundaries with page numbers kept',
+      'Cosine search over embeddings stored in SQLite',
+      'Grounded answers with numbered citations shown next to the source passages',
+      'Questions that match nothing are answered without calling the model',
+      'One docker compose command downloads the models and starts everything; CI runs the real stack with small models'
+    ],
+    role: 'Designed and built the API, retrieval pipeline, web UI, Docker setup and tests.',
+    stack: ['Python', 'Ollama', 'SQLite', 'Docker Compose', 'GitHub Actions'],
+    diagram: ['PDF upload', 'Chunks', 'Embeddings', 'Cosine search', 'Local LLM', 'Answer with citations'],
+    repo: 'https://github.com/umair935/ollama-rag-stack'
+  },
+  {
+    slug: 'gitops-kind-lab',
+    title: 'GitOps kind lab',
+    area: 'cloud',
+    year: '2026',
+    kind: 'Personal project, Kubernetes',
+    summary: 'A laptop Kubernetes lab: one script creates a three-node kind cluster with ingress-nginx and Argo CD, which then deploys a Helm-packaged app straight from Git.',
+    problem: 'Learning Kubernetes and GitOps usually needs a cloud cluster, and most tutorials stop at kubectl apply instead of showing a real deployment flow.',
+    solution: 'Everything runs locally in Docker. A small app is packaged as a Helm chart with production habits, and an Argo CD Application keeps the cluster in sync with the repository, with pruning and self-heal.',
+    features: [
+      'Three-node kind cluster with ports 80 and 443 mapped to the ingress controller',
+      'Helm chart with non-root pods, read-only filesystem, probes, PDB, optional HPA and a helm test hook',
+      'Zero-downtime rolling updates triggered by a config checksum',
+      'Argo CD automated sync, prune and self-heal',
+      'Step-by-step guide from setup to rollback',
+      'CI renders and schema-checks the chart, then installs and tests it on a real kind cluster'
+    ],
+    role: 'Built the app, chart, cluster setup, Argo CD configuration, scripts, guide and CI.',
+    stack: ['Kubernetes', 'Helm', 'Argo CD', 'Docker', 'Python', 'GitHub Actions'],
+    diagram: ['Git push', 'Argo CD', 'Helm chart', 'kind cluster', 'Ingress', 'App pods'],
+    repo: 'https://github.com/umair935/gitops-kind-lab'
+  },
+  {
+    slug: 'cloudfront-deploy-kit',
+    title: 'cloudfront-deploy-kit',
+    area: 'cloud',
+    year: '2026',
+    kind: 'Personal project, infrastructure as code',
+    summary: 'Terraform modules for a static site on a private S3 bucket behind CloudFront, deployed by GitHub Actions with short-lived OIDC credentials instead of stored AWS keys.',
+    problem: 'Static sites on S3 are often made public or deployed with long-lived access keys saved as repository secrets.',
+    solution: 'The bucket stays private and only one CloudFront distribution can read it through Origin Access Control. GitHub Actions assumes an IAM role through OIDC that only this repository and branch can use.',
+    features: [
+      'Private, encrypted S3 bucket with all public access blocked',
+      'CloudFront with Origin Access Control, HTTP/3, managed cache and security header policies',
+      'Optional custom domain with ACM DNS validation and Route 53 records',
+      'GitHub OIDC deploy role limited to syncing the bucket and invalidating the cache',
+      'Deploy workflow with sensible cache headers',
+      'CI runs terraform fmt, validate and tflint'
+    ],
+    role: 'Wrote the Terraform modules, example, deploy workflow and documentation.',
+    stack: ['Terraform', 'AWS S3', 'AWS CloudFront', 'AWS IAM', 'GitHub Actions'],
+    diagram: ['GitHub Actions', 'OIDC role', 'Private S3', 'CloudFront', 'Visitor'],
+    repo: 'https://github.com/umair935/cloudfront-deploy-kit'
+  },
+  {
+    slug: 'aws-cost-bot',
+    title: 'aws-cost-bot',
+    area: 'cloud',
+    year: '2026',
+    kind: 'Personal project, serverless',
+    summary: 'A scheduled AWS Lambda that sends yesterday\'s AWS bill to Telegram every morning, with month-to-date spend, the month-end forecast, top services and budget alerts.',
+    problem: 'On student and free-tier accounts, a forgotten instance or NAT gateway can run up a bill that is only noticed at the end of the month.',
+    solution: 'A daily Lambda queries Cost Explorer, formats a short report and sends it to Telegram or email, flagging when spend or the forecast passes your thresholds. The bot token is read from SSM Parameter Store at run time.',
+    features: [
+      'Yesterday by service, change from the day before, month to date and forecast',
+      'Monthly budget and daily spend alerts',
+      'Telegram delivery with the token in an SSM SecureString; optional SES email',
+      'Least-privilege IAM and an EventBridge Scheduler trigger in the SAM template',
+      'Handles month boundaries and new accounts without forecast data',
+      'Unit tests with fake AWS clients; CI lints the template and runs sam build'
+    ],
+    role: 'Built the Lambda, report logic, SAM template, tests and documentation.',
+    stack: ['Python', 'AWS Lambda', 'AWS SAM', 'AWS IAM', 'GitHub Actions'],
+    diagram: ['EventBridge schedule', 'Lambda', 'Cost Explorer', 'Telegram'],
+    repo: 'https://github.com/umair935/aws-cost-bot'
+  },
+  {
+    slug: 'salah-times',
+    title: 'Salah Times',
+    area: 'mobile',
+    year: '2026',
+    kind: 'Personal project',
+    summary: 'Flutter app that calculates prayer times on the device for 22 Pakistani cities, with a countdown to the next prayer and the Qibla direction. No internet or location permission needed.',
+    problem: 'Many prayer apps need a connection, ask for location access or show ads, and their method settings are hard to understand.',
+    solution: 'Prayer times are computed from the sun\'s position with the standard astronomical method, checked against published timetables, and shown in Pakistan time whatever the phone\'s time zone.',
+    features: [
+      'Fajr, Sunrise, Dhuhr, Asr, Maghrib and Isha for 22 cities with search',
+      'Karachi, MWL, ISNA, Egyptian and Umm al-Qura methods; Hanafi or standard Asr',
+      'Live countdown that rolls over to tomorrow\'s Fajr',
+      'Qibla bearing with a compass card',
+      'Tests match published Lahore timetables to within one minute',
+      'CI builds the web app and a release APK'
+    ],
+    role: 'Designed and built the app, the astronomy code and its tests.',
+    stack: ['Flutter', 'Dart', 'Material 3', 'GitHub Actions'],
+    diagram: ['Date and city', 'Sun position', 'Prayer angles', 'Times in PKT'],
+    repo: 'https://github.com/umair935/salah-times-flutter'
+  },
+  {
+    slug: 'wifi-qr',
+    title: 'Wi-Fi QR',
+    area: 'mobile',
+    year: '2026',
+    kind: 'Personal project',
+    summary: 'Flutter app for sharing Wi-Fi without reading out the password: create a QR code guests can scan with their camera, or scan one to save the network.',
+    problem: 'Long Wi-Fi passwords get typed wrong, and writing them on paper is not secure.',
+    solution: 'The app writes and reads the standard Wi-Fi QR format itself, including the escaping rules for special characters, and keeps saved networks only on the device.',
+    features: [
+      'QR codes for WPA, WEP and open networks, including hidden ones',
+      'Live preview with password rule checks',
+      'Camera scanner that saves networks',
+      'Show, copy, edit or delete saved networks',
+      'Parser accepts codes from other apps; 2,000 random networks round-trip in tests',
+      'CI builds the web app and a release APK'
+    ],
+    role: 'Designed and built the app, the QR format code and its tests.',
+    stack: ['Flutter', 'Dart', 'Material 3', 'GitHub Actions'],
+    diagram: ['Network details', 'WIFI: string', 'QR code', 'Guest camera'],
+    repo: 'https://github.com/umair935/wifi-qr-flutter'
+  },
+  {
     slug: 'docker-mcp-lite',
     title: 'docker-mcp-lite',
     area: 'cloud',
@@ -127,7 +259,7 @@ window.PROJECTS = [
     role: 'Configured the bucket, distribution and access policies.',
     stack: ['AWS S3', 'AWS CloudFront', 'AWS IAM'],
     diagram: ['Visitor', 'CloudFront', 'S3 bucket'],
-    note: 'Configured in the AWS Console. An infrastructure-as-code version with Terraform is in progress.'
+    note: 'Configured in the AWS Console. The Terraform version of this setup is the cloudfront-deploy-kit project.'
   },
   {
     slug: 'localjobguard',
@@ -241,9 +373,9 @@ window.AREAS = { mobile: 'Mobile', cloud: 'Cloud & DevOps', data: 'Data', networ
 
 // Skill groups. Each skill name that appears in a project's stack links to it.
 window.SKILLS = [
-  { group: 'Mobile', items: ['Flutter', 'Dart', 'Firebase', 'REST APIs', 'State management', 'Clean architecture'] },
-  { group: 'Cloud & DevOps', items: ['AWS EC2', 'AWS S3', 'AWS CloudFront', 'AWS IAM', 'AWS VPC', 'Azure', 'GCP', 'Docker', 'Docker Compose', 'Nginx', 'Linux', 'Bash', 'SSH', 'GitHub Actions', 'Prometheus', 'Grafana'] },
-  { group: 'Backend & Data', items: ['Python', 'MCP', 'FastAPI', 'Flask', 'PostgreSQL', 'Redis', 'SQLite', 'MySQL', 'Oracle SQL', 'scikit-learn', 'XGBoost', 'Streamlit', 'pytest'] },
+  { group: 'Mobile', items: ['Flutter', 'Dart', 'Material 3', 'Firebase', 'REST APIs', 'State management', 'Clean architecture'] },
+  { group: 'Cloud & DevOps', items: ['AWS EC2', 'AWS S3', 'AWS CloudFront', 'AWS IAM', 'AWS VPC', 'AWS Lambda', 'AWS SAM', 'Azure', 'GCP', 'Terraform', 'Docker', 'Docker Compose', 'Kubernetes', 'Helm', 'Argo CD', 'Nginx', 'Linux', 'Bash', 'SSH', 'GitHub Actions', 'Prometheus', 'Grafana'] },
+  { group: 'Backend & Data', items: ['Python', 'MCP', 'Ollama', 'FastAPI', 'Flask', 'PostgreSQL', 'Redis', 'SQLite', 'MySQL', 'Oracle SQL', 'scikit-learn', 'XGBoost', 'Streamlit', 'pytest'] },
   { group: 'Networking', items: ['Cisco Packet Tracer', 'VLANs', 'OSPF', 'DHCP', 'DNS', 'TCP/IP'] },
   { group: 'Web & tools', items: ['JavaScript', 'HTML & CSS', 'WordPress', 'Git & GitHub', 'C++'] }
 ];
