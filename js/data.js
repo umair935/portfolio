@@ -47,6 +47,29 @@ window.PROJECTS = [
     repo: 'https://github.com/umair935/multicloud-run'
   },
   {
+    slug: 'projectbridge-pakistan',
+    title: 'ProjectBridge Pakistan',
+    area: 'backend',
+    year: '2026',
+    kind: 'Personal project, web platform',
+    summary: 'A platform where companies post real problems, students from different universities form teams to solve them as Final Year Projects, faculty supervise, and finished projects can be bought, licensed or sponsored.',
+    problem: 'Most Final Year Projects in Pakistan are built for a grade and then forgotten, while companies have problems that students could work on.',
+    solution: 'Five roles (student, supervisor, company, university and admin) share one workspace. Companies post challenges, teams send proposals, supervisors review milestones, and completed projects move to a marketplace with written agreements on ownership and revenue.',
+    features: [
+      'Role-based accounts, with .edu.pk emails verified automatically',
+      'Cross-university team formation with join requests and invites',
+      'Idea hub with upvotes, discussion and suggestions matched to your skills',
+      'FYP workspace: weighted milestones, Kanban tasks, files, meetings and evaluation',
+      'Marketplace for buying, licensing or sponsoring finished projects',
+      'Installable as a PWA; demo data in the browser so every role can be tried without signing up'
+    ],
+    role: 'Designed and built the whole app: data model, pages, demo data and CI.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'GitHub Actions'],
+    diagram: ['Company challenge', 'Student team', 'Supervisor review', 'Workspace', 'Marketplace'],
+    repo: 'https://github.com/umair935/projectbridge-pakistan',
+    live: 'https://projectbridge-pakistan.vercel.app'
+  },
+  {
     slug: 'taskflow-api',
     title: 'TaskFlow API',
     area: 'backend',
@@ -483,7 +506,7 @@ window.PROJECTS = [
   }
 ];
 
-window.AREAS = { mobile: 'Mobile', cloud: 'Cloud & DevOps', backend: 'Backend', data: 'Data', network: 'Networking' };
+window.AREAS = { mobile: 'Mobile', cloud: 'Cloud & DevOps', backend: 'Web & backend', data: 'Data', network: 'Networking' };
 
 // Skill groups. Each skill name that appears in a project's stack links to it.
 window.SKILLS = [
@@ -491,5 +514,5 @@ window.SKILLS = [
   { group: 'Cloud & DevOps', items: ['AWS EC2', 'AWS S3', 'AWS CloudFront', 'AWS IAM', 'AWS VPC', 'AWS Lambda', 'AWS SAM', 'Azure', 'Azure Container Apps', 'GCP', 'Cloud Run', 'Terraform', 'Docker', 'Docker Compose', 'Kubernetes', 'Helm', 'Argo CD', 'Nginx', 'Linux', 'Bash', 'SSH', 'GitHub Actions', 'Prometheus', 'Grafana', 'Trivy', 'CodeQL', 'Sigstore'] },
   { group: 'Backend & Data', items: ['Python', 'MCP', 'Ollama', 'FastAPI', 'Flask', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'Redis', 'SQLite', 'MySQL', 'Oracle SQL', 'scikit-learn', 'XGBoost', 'Streamlit', 'pytest'] },
   { group: 'Networking', items: ['Cisco Packet Tracer', 'VLANs', 'OSPF', 'DHCP', 'DNS', 'TCP/IP', 'Netmiko'] },
-  { group: 'Web & tools', items: ['JavaScript', 'TypeScript', 'HTML & CSS', 'WordPress', 'Git & GitHub', 'C++'] }
+  { group: 'Web & tools', items: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'HTML & CSS', 'WordPress', 'Git & GitHub', 'C++'] }
 ];
