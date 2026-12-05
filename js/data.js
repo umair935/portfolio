@@ -21,7 +21,8 @@ window.PROJECTS = [
     role: 'Built the Flutter app, Cloud Functions, security rules, tests and CI.',
     stack: ['Flutter', 'Dart', 'Firebase', 'Cloud Functions', 'TypeScript', 'GitHub Actions'],
     diagram: ['Teacher screen', 'Rotating QR', 'Student scan', 'Cloud Function', 'Firestore', 'Attendance report'],
-    repo: 'https://github.com/umair935/campus-attend'
+    repo: 'https://github.com/umair935/campus-attend',
+    live: 'https://umair935.github.io/campus-attend/'
   },
   {
     slug: 'multicloud-run',
@@ -219,7 +220,8 @@ window.PROJECTS = [
     role: 'Designed and built the app, the astronomy code and its tests.',
     stack: ['Flutter', 'Dart', 'Material 3', 'GitHub Actions'],
     diagram: ['Date and city', 'Sun position', 'Prayer angles', 'Times in PKT'],
-    repo: 'https://github.com/umair935/salah-times-flutter'
+    repo: 'https://github.com/umair935/salah-times-flutter',
+    live: 'https://umair935.github.io/salah-times-flutter/'
   },
   {
     slug: 'wifi-qr',
@@ -241,7 +243,8 @@ window.PROJECTS = [
     role: 'Designed and built the app, the QR format code and its tests.',
     stack: ['Flutter', 'Dart', 'Material 3', 'GitHub Actions'],
     diagram: ['Network details', 'WIFI: string', 'QR code', 'Guest camera'],
-    repo: 'https://github.com/umair935/wifi-qr-flutter'
+    repo: 'https://github.com/umair935/wifi-qr-flutter',
+    live: 'https://umair935.github.io/wifi-qr-flutter/'
   },
   {
     slug: 'docker-mcp-lite',
@@ -285,7 +288,8 @@ window.PROJECTS = [
     role: 'Designed and built the app, its splitting and settle-up logic and its tests.',
     stack: ['Flutter', 'Dart', 'Material 3', 'GitHub Actions'],
     diagram: ['Expenses', 'Split in paisa', 'Net balances', 'Settle-up payments'],
-    repo: 'https://github.com/umair935/khata-split'
+    repo: 'https://github.com/umair935/khata-split',
+    live: 'https://umair935.github.io/khata-split/'
   },
   {
     slug: 'pingboard',
