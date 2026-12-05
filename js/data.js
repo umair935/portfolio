@@ -2,6 +2,116 @@
 // project detail panel and the skill map.
 window.PROJECTS = [
   {
+    slug: 'campus-attend',
+    title: 'CampusAttend',
+    area: 'mobile',
+    year: '2026',
+    kind: 'Personal project, Flutter and Firebase',
+    summary: 'Class attendance by QR code. The teacher shows a code that changes every 15 seconds, students scan it, and a Cloud Function checks the code before saving the record.',
+    problem: 'Paper registers take class time, and a fixed QR code can be photographed and sent to friends who are not in the room.',
+    solution: 'Each code is an HMAC of the session and the current 15-second window, so a screenshot stops working almost at once. Students cannot write attendance themselves; only the check-in function can, after it verifies the code and the class membership.',
+    features: [
+      'Teacher and student views with join codes for each class',
+      'Rotating QR code signed with HMAC-SHA256, accepting the current and previous window',
+      'Per-student percentage with the 75% rule: how many classes can still be missed or must be attended',
+      'Attendance export as CSV',
+      'Firestore security rules tested on the Firebase emulator in CI',
+      'Demo mode with sample classes that runs without a Firebase project'
+    ],
+    role: 'Built the Flutter app, Cloud Functions, security rules, tests and CI.',
+    stack: ['Flutter', 'Dart', 'Firebase', 'Cloud Functions', 'TypeScript', 'GitHub Actions'],
+    diagram: ['Teacher screen', 'Rotating QR', 'Student scan', 'Cloud Function', 'Firestore', 'Attendance report'],
+    repo: 'https://github.com/umair935/campus-attend'
+  },
+  {
+    slug: 'multicloud-run',
+    title: 'multicloud-run',
+    area: 'cloud',
+    year: '2026',
+    kind: 'Personal project, infrastructure as code',
+    summary: 'One container image deployed to Google Cloud Run and Azure Container Apps, with both platforms written in Terraform and deployed from GitHub Actions without any stored cloud keys.',
+    problem: 'Most multi-cloud examples deploy with long-lived service account keys and stop after the first cloud.',
+    solution: 'Terraform creates the registry, runtime and a federated identity on each cloud. GitHub Actions signs in through OIDC, which only this repository and the main branch can use, builds the image once and rolls it out to both.',
+    features: [
+      'Cloud Run v2 service with Artifact Registry and Workload Identity Federation',
+      'Azure Container Apps with Log Analytics, ACR and a user-assigned managed identity',
+      'Deploy identities limited to one repository and branch',
+      'Terraform owns the infrastructure; the pipeline only changes the image',
+      'Small FastAPI app that reports which platform it is running on',
+      'CI runs app tests, terraform fmt, validate and tflint for both stacks'
+    ],
+    role: 'Wrote the Terraform for both clouds, the app, and the CI and deploy workflows.',
+    stack: ['Terraform', 'GCP', 'Azure', 'Docker', 'FastAPI', 'GitHub Actions'],
+    diagram: ['Git push', 'GitHub Actions', 'OIDC', 'Container image', 'Cloud Run', 'Container Apps'],
+    repo: 'https://github.com/umair935/multicloud-run'
+  },
+  {
+    slug: 'taskflow-api',
+    title: 'TaskFlow API',
+    area: 'backend',
+    year: '2026',
+    kind: 'Personal project, REST API',
+    summary: 'A REST API for team task tracking: users, projects with member roles, and tasks with status, priority, due dates, filtering and pagination.',
+    problem: 'Small teams need a task backend where people only see the projects they belong to and only owners can manage members.',
+    solution: 'FastAPI with SQLAlchemy 2 on PostgreSQL. Every project route checks membership first, and non-members get a 404 so project names do not leak. Schema changes go through Alembic migrations.',
+    features: [
+      'JWT sign-in with scrypt password hashing',
+      'Project roles: owner, member and viewer',
+      'Task filters by status, priority, assignee and due date, with paging',
+      'Alembic migrations checked against the models in CI',
+      'Tests run on SQLite and on PostgreSQL 17',
+      'Docker Compose setup with a smoke test in CI'
+    ],
+    role: 'Designed the data model and API, and wrote the tests, migrations, Docker setup and CI.',
+    stack: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'Docker', 'pytest'],
+    diagram: ['Client', 'JWT auth', 'FastAPI routes', 'Role check', 'SQLAlchemy', 'PostgreSQL'],
+    repo: 'https://github.com/umair935/taskflow-api'
+  },
+  {
+    slug: 'devsecops-pipeline',
+    title: 'DevSecOps pipeline',
+    area: 'cloud',
+    year: '2026',
+    kind: 'Personal project, CI/CD security',
+    summary: 'A GitHub Actions pipeline for a small Flask service that stops the build on code, secret, dependency or image problems, then publishes a signed image with an SBOM.',
+    problem: 'Security checks are often added after release, and container images are pushed with no record of what is inside or who built them.',
+    solution: 'Each check is its own job and the image job only runs when all of them pass. On main the image goes to GHCR, is signed with cosign keyless signing and carries an SBOM and build provenance.',
+    features: [
+      'Static analysis with CodeQL and Bandit',
+      'Secret scanning of the full git history with gitleaks',
+      'Dependency audit with pip-audit and Dependabot updates',
+      'Trivy scans of the Dockerfile and the built image, uploaded as SARIF',
+      'Syft SBOM, cosign signature and GitHub build attestation',
+      'Tests with an 85% coverage gate'
+    ],
+    role: 'Built the service, the pipeline and the security documentation.',
+    stack: ['GitHub Actions', 'Docker', 'Python', 'Flask', 'Trivy', 'CodeQL', 'Sigstore'],
+    diagram: ['Push', 'Tests', 'CodeQL and gitleaks', 'pip-audit', 'Trivy', 'Signed image'],
+    repo: 'https://github.com/umair935/devsecops-pipeline'
+  },
+  {
+    slug: 'netops-toolkit',
+    title: 'netops-toolkit',
+    area: 'network',
+    year: '2026',
+    kind: 'Personal project, network automation',
+    summary: 'A Python command-line tool that audits Cisco IOS configs against a hardening baseline, finds VLAN and trunk mistakes, and backs up device configs over SSH.',
+    problem: 'Switch configs drift over time, and checking them by hand for telnet, missing passwords or unused VLANs is slow and easy to get wrong.',
+    solution: 'The tool parses IOS configs into a tree and checks them against rules written in YAML. Backups are pulled with Netmiko, cleaned of lines that change every time, stored by date and compared with the previous copy.',
+    features: [
+      'Baseline of 19 rules: SSH only, password encryption, AAA, logging, NTP and more',
+      'VLAN report: VLANs used but not defined, trunks allowing every VLAN, unused VLANs',
+      'Interface summary with mode, VLAN and description',
+      'Config backup with a diff against the last run',
+      'Markdown and JSON reports, with a --fail-on option for CI',
+      'Sample configs: one passes every check, one fails them all'
+    ],
+    role: 'Wrote the parser, rules, CLI, tests and CI.',
+    stack: ['Python', 'Netmiko', 'VLANs', 'SSH', 'pytest', 'GitHub Actions'],
+    diagram: ['Device or file', 'Config parser', 'YAML rules', 'Audit score', 'Report'],
+    repo: 'https://github.com/umair935/netops-toolkit'
+  },
+  {
     slug: 'ollama-rag-stack',
     title: 'Ask your documents',
     area: 'data',
@@ -369,13 +479,13 @@ window.PROJECTS = [
   }
 ];
 
-window.AREAS = { mobile: 'Mobile', cloud: 'Cloud & DevOps', data: 'Data', network: 'Networking' };
+window.AREAS = { mobile: 'Mobile', cloud: 'Cloud & DevOps', backend: 'Backend', data: 'Data', network: 'Networking' };
 
 // Skill groups. Each skill name that appears in a project's stack links to it.
 window.SKILLS = [
-  { group: 'Mobile', items: ['Flutter', 'Dart', 'Material 3', 'Firebase', 'REST APIs', 'State management', 'Clean architecture'] },
-  { group: 'Cloud & DevOps', items: ['AWS EC2', 'AWS S3', 'AWS CloudFront', 'AWS IAM', 'AWS VPC', 'AWS Lambda', 'AWS SAM', 'Azure', 'GCP', 'Terraform', 'Docker', 'Docker Compose', 'Kubernetes', 'Helm', 'Argo CD', 'Nginx', 'Linux', 'Bash', 'SSH', 'GitHub Actions', 'Prometheus', 'Grafana'] },
-  { group: 'Backend & Data', items: ['Python', 'MCP', 'Ollama', 'FastAPI', 'Flask', 'PostgreSQL', 'Redis', 'SQLite', 'MySQL', 'Oracle SQL', 'scikit-learn', 'XGBoost', 'Streamlit', 'pytest'] },
-  { group: 'Networking', items: ['Cisco Packet Tracer', 'VLANs', 'OSPF', 'DHCP', 'DNS', 'TCP/IP'] },
-  { group: 'Web & tools', items: ['JavaScript', 'HTML & CSS', 'WordPress', 'Git & GitHub', 'C++'] }
+  { group: 'Mobile', items: ['Flutter', 'Dart', 'Material 3', 'Firebase', 'Cloud Functions', 'REST APIs', 'State management', 'Clean architecture'] },
+  { group: 'Cloud & DevOps', items: ['AWS EC2', 'AWS S3', 'AWS CloudFront', 'AWS IAM', 'AWS VPC', 'AWS Lambda', 'AWS SAM', 'Azure', 'Azure Container Apps', 'GCP', 'Cloud Run', 'Terraform', 'Docker', 'Docker Compose', 'Kubernetes', 'Helm', 'Argo CD', 'Nginx', 'Linux', 'Bash', 'SSH', 'GitHub Actions', 'Prometheus', 'Grafana', 'Trivy', 'CodeQL', 'Sigstore'] },
+  { group: 'Backend & Data', items: ['Python', 'MCP', 'Ollama', 'FastAPI', 'Flask', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'Redis', 'SQLite', 'MySQL', 'Oracle SQL', 'scikit-learn', 'XGBoost', 'Streamlit', 'pytest'] },
+  { group: 'Networking', items: ['Cisco Packet Tracer', 'VLANs', 'OSPF', 'DHCP', 'DNS', 'TCP/IP', 'Netmiko'] },
+  { group: 'Web & tools', items: ['JavaScript', 'TypeScript', 'HTML & CSS', 'WordPress', 'Git & GitHub', 'C++'] }
 ];
