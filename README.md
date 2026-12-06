@@ -11,11 +11,11 @@ Personal portfolio of Umair Aslam, Flutter and cloud developer.
 
 ## Highlights
 
-- Hero with a glass lens that follows the pointer and magnifies the name beneath it
-- Project list with filters, a pointer-following preview and a full-screen detail view per project (deep-linkable, e.g. `/#/work/pingboard`, works with the back button)
+- Clean, developer-style design: dark theme by default (light theme available), Geist and Geist Mono type, a grid backdrop and a terminal card that types out a short intro
+- Project cards with filters, "show all" and a slide-over case study per project (deep-linkable, e.g. `/#/work/pingboard`, works with the back button and arrow keys)
 - Stack map: pick a tool to see which projects use it
-- Light and dark themes that follow the system setting and remember the visitor's choice
-- Keyboard accessible, respects reduced motion, no layout shift on mobile
+- Experience timeline, education, certifications, services and a contact form with a copy-email button
+- Keyboard accessible, respects reduced motion, responsive down to small phones
 - No framework and no build step: plain HTML, CSS and JavaScript
 
 ## Structure
@@ -24,7 +24,7 @@ Personal portfolio of Umair Aslam, Flutter and cloud developer.
 index.html          page markup and static content
 css/style.css       design tokens, layout, themes, animations
 js/data.js          projects and skills, the single place to add or edit work
-js/main.js          lens, project view, filters, stack map, cursor, form
+js/main.js          terminal intro, project cards and detail view, filters, stack map, form
 assets/             résumé PDF, project screenshots, social image
 cv/build_cv.py      builds the résumé PDF
 404.html            not-found page

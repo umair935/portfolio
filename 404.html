@@ -1,27 +1,28 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found, Umair Aslam</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..700&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <script>
     (function () {
       var t = null;
       try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
 </head>
 <body>
-  <main class="section" style="min-height: 100svh; display: grid; align-content: center; gap: 2rem;">
-    <h1 class="contact__title" style="margin: 0;">Page not found</h1>
-    <p style="max-width: 46ch;">The page you followed does not exist or has moved. The projects, experience and résumé are all on the home page.</p>
-    <p><a class="btn btn--solid" href="/">Go to the home page</a></p>
+  <main class="notfound">
+    <p class="notfound__code">$ cd /this-page<br>error 404: no such file or directory</p>
+    <h1>Page not found</h1>
+    <p>The page you followed does not exist or has moved. The projects, experience and résumé are all on the home page.</p>
+    <p><a class="btn btn--primary" href="/">Go to the home page</a></p>
   </main>
 </body>
 </html>
