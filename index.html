@@ -1,25 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Umair Aslam, Flutter and Cloud Developer</title>
-  <meta name="description" content="Umair Aslam is a Flutter and cloud developer from Faisalabad, Pakistan. Cloud Intern at HashX Ltd., BSIT final year at The University of Faisalabad. Projects in Flutter, Docker, AWS, Terraform, Kubernetes, Python and networking.">
+  <meta name="description" content="Umair Aslam builds Flutter apps and the cloud infrastructure behind them: Docker, Kubernetes, Terraform and CI/CD on AWS, Azure and GCP. Projects, experience and résumé.">
   <meta name="author" content="Umair Aslam">
   <link rel="canonical" href="https://umair935-portfolio.vercel.app/">
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Umair Aslam, Flutter and Cloud Developer">
-  <meta property="og:description" content="Flutter apps and the cloud infrastructure they run on. Projects, experience and résumé.">
+  <meta property="og:description" content="Mobile apps and the cloud infrastructure behind them. Projects, experience and résumé.">
   <meta property="og:url" content="https://umair935-portfolio.vercel.app/">
   <meta property="og:image" content="https://umair935-portfolio.vercel.app/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Umair Aslam, Flutter and Cloud Developer">
-  <meta name="twitter:description" content="Flutter apps and the cloud infrastructure they run on.">
+  <meta name="twitter:description" content="Mobile apps and the cloud infrastructure behind them.">
   <meta name="twitter:image" content="https://umair935-portfolio.vercel.app/assets/img/og.png">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -27,16 +26,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 
   <script>
-    // Apply the saved theme before first paint to avoid a flash. Dark is the default.
     (function () {
       var t = null;
       try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
     })();
   </script>
 
@@ -48,7 +45,6 @@
     "jobTitle": "Flutter and Cloud Developer",
     "url": "https://umair935-portfolio.vercel.app/",
     "email": "mailto:umairanxari935@gmail.com",
-    "address": { "@type": "PostalAddress", "addressLocality": "Faisalabad", "addressCountry": "PK" },
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "The University of Faisalabad" },
     "sameAs": ["https://github.com/umair935", "https://linkedin.com/in/umair-aslam935"]
   }
@@ -59,359 +55,211 @@
 
   <header class="nav">
     <div class="nav__inner">
-      <a class="nav__brand" href="#top" aria-label="Umair Aslam, back to top">
-        <span class="nav__logo" aria-hidden="true">UA</span>
-        <span class="nav__name">umair<span class="accent">.</span>aslam</span>
-      </a>
+      <a class="nav__brand" href="#top">Umair Aslam</a>
       <nav class="nav__links" aria-label="Main">
         <a href="#work">Work</a>
-        <a href="#stack">Stack</a>
         <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav__actions">
-        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
         </button>
-        <a class="btn btn--primary btn--sm" href="assets/Umair_Aslam_CV.pdf" download>Résumé</a>
+        <a class="btn btn--dark btn--sm" href="assets/Umair_Aslam_CV.pdf" download>Résumé</a>
         <button class="icon-btn nav__menu" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
           <span></span><span></span>
         </button>
       </div>
     </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
   </header>
-
-  <div class="mobile-menu" id="mobile-menu" hidden>
-    <a href="#work">Work</a>
-    <a href="#stack">Stack</a>
-    <a href="#experience">Experience</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a href="assets/Umair_Aslam_CV.pdf" download>Download résumé</a>
-  </div>
 
   <main id="main">
     <!-- Hero -->
     <section class="hero" id="top">
-      <div class="hero__grid container">
-        <div class="hero__copy">
-          <p class="status"><span class="status__dot" aria-hidden="true"></span>Open to cloud, DevOps and Flutter roles</p>
-          <h1 class="hero__name">Umair Aslam</h1>
-          <p class="hero__role">Flutter &amp; Cloud Engineer</p>
-          <p class="hero__intro">
-            I build Flutter apps and the cloud infrastructure they run on: containers, Terraform,
-            CI/CD pipelines and monitoring. Cloud Intern at <strong>HashX Ltd.</strong>, final-year IT student,
-            based in Faisalabad, Pakistan.
-          </p>
-          <div class="hero__cta">
-            <a class="btn btn--primary" href="#work">View projects <span aria-hidden="true">→</span></a>
-            <a class="btn btn--ghost" href="assets/Umair_Aslam_CV.pdf" download>Download résumé</a>
-          </div>
-          <ul class="socials" aria-label="Profiles">
-            <li><a href="https://github.com/umair935" target="_blank" rel="noopener" aria-label="GitHub">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-              <span>GitHub</span></a></li>
-            <li><a href="https://linkedin.com/in/umair-aslam935" target="_blank" rel="noopener" aria-label="LinkedIn">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-              <span>LinkedIn</span></a></li>
-            <li><a href="mailto:umairanxari935@gmail.com" aria-label="Email">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-              <span>Email</span></a></li>
-          </ul>
-        </div>
-
-        <div class="terminal" aria-hidden="true">
-          <div class="terminal__bar">
-            <span></span><span></span><span></span>
-            <p class="terminal__title">umair@faisalabad: ~</p>
-          </div>
-          <pre class="terminal__body" id="terminal"></pre>
-        </div>
-      </div>
-
       <div class="container">
-        <dl class="stats">
-          <div><dt>Internships &amp; IT roles</dt><dd>5</dd></div>
-          <div><dt>Projects on GitHub</dt><dd id="stat-projects">20+</dd></div>
-          <div><dt>Clouds used</dt><dd>AWS · Azure · GCP</dd></div>
-          <div><dt>Freelancing since</dt><dd>2024</dd></div>
-        </dl>
+        <div class="hero__id">
+          <span class="avatar" aria-hidden="true">UA</span>
+          <div>
+            <p class="hero__name">Umair Aslam</p>
+            <p class="hero__title">Flutter &amp; Cloud Developer</p>
+          </div>
+        </div>
+        <h1 class="hero__headline">I build mobile apps and the cloud infrastructure behind&nbsp;them.</h1>
+        <p class="hero__intro">
+          Flutter developer and cloud engineer working with Docker, Kubernetes, Terraform and CI/CD
+          across AWS, Azure and GCP. Final-year BS Information Technology student with four internships
+          and two years of freelance work.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--dark" href="#work">See my work</a>
+          <a class="btn btn--line" href="assets/Umair_Aslam_CV.pdf" download>Download résumé</a>
+          <span class="hero__avail"><span class="dot" aria-hidden="true"></span>Available for roles and freelance</span>
+        </div>
+        <ul class="hero__social" aria-label="Profiles">
+          <li><a href="https://github.com/umair935" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://linkedin.com/in/umair-aslam935" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="mailto:umairanxari935@gmail.com">Email <span aria-hidden="true">↗</span></a></li>
+        </ul>
       </div>
     </section>
 
-    <!-- Work -->
+    <!-- Featured work -->
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="container">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow">01 / work</p>
-            <h2 class="section__title" id="work-title">Selected projects</h2>
-            <p class="section__note">Each project has a short case study: the problem, the solution, how it fits together and my role.</p>
-          </div>
-          <div class="filters" role="group" aria-label="Filter projects">
-            <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="filter" data-filter="cloud" aria-pressed="false">Cloud &amp; DevOps</button>
-            <button type="button" class="filter" data-filter="mobile" aria-pressed="false">Mobile</button>
-            <button type="button" class="filter" data-filter="backend" aria-pressed="false">Web &amp; backend</button>
-            <button type="button" class="filter" data-filter="data" aria-pressed="false">Data</button>
-            <button type="button" class="filter" data-filter="network" aria-pressed="false">Networking</button>
-          </div>
-        </div>
-        <ul class="cards" id="work-list"></ul>
-        <div class="more">
-          <button class="btn btn--ghost" type="button" id="show-more" hidden></button>
-        </div>
-      </div>
-    </section>
+        <header class="section__head">
+          <h2 class="section__title" id="work-title">Selected work</h2>
+          <p class="section__note">A few projects I'm proud of. Open any one for the full case study.</p>
+        </header>
+        <div class="featured" id="featured"></div>
 
-    <!-- Stack -->
-    <section class="section" id="stack" aria-labelledby="stack-title">
-      <div class="container">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow">02 / stack</p>
-            <h2 class="section__title" id="stack-title">Tools I work with</h2>
-            <p class="section__note">Hover or tap a tool to see the projects where I used it.</p>
+        <div class="archive">
+          <div class="archive__head">
+            <h3 class="archive__title">All projects <span class="archive__count" id="archive-count"></span></h3>
+            <div class="filters" role="group" aria-label="Filter projects">
+              <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter" data-filter="cloud" aria-pressed="false">Cloud &amp; DevOps</button>
+              <button type="button" class="filter" data-filter="mobile" aria-pressed="false">Mobile</button>
+              <button type="button" class="filter" data-filter="backend" aria-pressed="false">Web &amp; backend</button>
+              <button type="button" class="filter" data-filter="data" aria-pressed="false">Data</button>
+              <button type="button" class="filter" data-filter="network" aria-pressed="false">Networking</button>
+            </div>
           </div>
+          <ul class="rows" id="archive"></ul>
+          <div class="archive__more"><button class="btn btn--line" type="button" id="archive-more"></button></div>
         </div>
-        <div class="stack" id="stack-groups"></div>
-        <p class="stack__used" id="stack-used" aria-live="polite"></p>
       </div>
     </section>
 
     <!-- Experience -->
     <section class="section" id="experience" aria-labelledby="exp-title">
       <div class="container">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow">03 / experience</p>
-            <h2 class="section__title" id="exp-title">Where I have worked</h2>
-          </div>
-        </div>
-        <ol class="timeline">
-          <li class="timeline__item">
-            <p class="timeline__date">Apr 2026 — present</p>
-            <div class="timeline__body">
-              <h3 class="timeline__role">Cloud Intern <span class="badge">Current</span></h3>
-              <p class="timeline__org">HashX Ltd. · remote, part-time</p>
-              <ul class="timeline__points">
-                <li>Apply Linux, Docker and AWS skills to real cloud tasks.</li>
-                <li>Provision and configure cloud resources across AWS, Azure and GCP.</li>
-              </ul>
+        <header class="section__head">
+          <h2 class="section__title" id="exp-title">Experience</h2>
+        </header>
+        <ol class="jobs">
+          <li class="job">
+            <div class="job__main">
+              <h3 class="job__role">Cloud Intern</h3>
+              <p class="job__org">HashX Ltd. · Remote</p>
+              <p class="job__desc">Provision and configure cloud resources on AWS, Azure and GCP, working with Linux and Docker on day-to-day cloud tasks.</p>
             </div>
+            <p class="job__date">2026 — Present</p>
           </li>
-          <li class="timeline__item">
-            <p class="timeline__date">May 2026 — present</p>
-            <div class="timeline__body">
-              <h3 class="timeline__role">Networking and IT Support <span class="badge">Current</span></h3>
-              <p class="timeline__org">The University of Faisalabad · hybrid</p>
-              <ul class="timeline__points">
-                <li>Manage network infrastructure including Cisco routers, switches and VLANs.</li>
-                <li>Handle system troubleshooting, hardware maintenance and end-user support.</li>
-              </ul>
+          <li class="job">
+            <div class="job__main">
+              <h3 class="job__role">Networking &amp; IT Support</h3>
+              <p class="job__org">The University of Faisalabad · Hybrid</p>
+              <p class="job__desc">Manage campus network infrastructure including Cisco routers, switches and VLANs, plus troubleshooting and end-user support.</p>
             </div>
+            <p class="job__date">2026 — Present</p>
           </li>
-          <li class="timeline__item">
-            <p class="timeline__date">Aug 2026 — Sep 2026</p>
-            <div class="timeline__body">
-              <h3 class="timeline__role">IT Intern</h3>
-              <p class="timeline__org">Ibrahim Fibres Ltd. · head office, on-site</p>
-              <ul class="timeline__points">
-                <li>Rotated across networking, Oracle SQL databases, ERP, network security, data center infrastructure and IT operations.</li>
-                <li>Hands-on network configuration and database work in a corporate IT department.</li>
-              </ul>
+          <li class="job">
+            <div class="job__main">
+              <h3 class="job__role">IT Intern</h3>
+              <p class="job__org">Ibrahim Fibres Ltd. · On-site</p>
+              <p class="job__desc">Rotated through networking, Oracle SQL databases, ERP, network security, data center infrastructure and IT operations.</p>
             </div>
+            <p class="job__date">Aug — Sep 2026</p>
           </li>
-          <li class="timeline__item">
-            <p class="timeline__date">Jul 2026 — Sep 2026</p>
-            <div class="timeline__body">
-              <h3 class="timeline__role">Flutter Developer Intern</h3>
-              <p class="timeline__org">Klash (Private) Limited · hybrid</p>
-              <ul class="timeline__points">
-                <li>Developed cross-platform app features with Flutter and Dart using clean architecture and state management.</li>
-                <li>Integrated Firebase Auth, Firestore, Storage, push notifications and REST APIs; worked with Git, GitHub and code reviews.</li>
-              </ul>
+          <li class="job">
+            <div class="job__main">
+              <h3 class="job__role">Flutter Developer Intern</h3>
+              <p class="job__org">Klash (Private) Limited · Hybrid</p>
+              <p class="job__desc">Built cross-platform features with clean architecture and state management; integrated Firebase Auth, Firestore, Storage, push notifications and REST APIs.</p>
             </div>
+            <p class="job__date">Jul — Sep 2026</p>
           </li>
-          <li class="timeline__item">
-            <p class="timeline__date">Aug 2025 — Sep 2025</p>
-            <div class="timeline__body">
-              <h3 class="timeline__role">Flutter Developer Intern</h3>
-              <p class="timeline__org">Systems Limited · on-site</p>
-              <ul class="timeline__points">
-                <li>Developed app features in Flutter and Dart with responsive screens.</li>
-                <li>Integrated Firebase Authentication and database services; helped with bug fixing and performance work.</li>
-              </ul>
+          <li class="job">
+            <div class="job__main">
+              <h3 class="job__role">Flutter Developer Intern</h3>
+              <p class="job__org">Systems Limited · On-site</p>
+              <p class="job__desc">Developed responsive Flutter screens, integrated Firebase Authentication and databases, and helped with bug fixing and performance.</p>
             </div>
+            <p class="job__date">Aug — Sep 2025</p>
           </li>
-          <li class="timeline__item">
-            <p class="timeline__date">Jan 2024 — present</p>
-            <div class="timeline__body">
-              <h3 class="timeline__role">Freelance Web and App Developer</h3>
-              <p class="timeline__org">Self-employed · Fiverr and Upwork</p>
-              <ul class="timeline__points">
-                <li>Build websites and small-business apps and set up basic cloud hosting.</li>
-                <li>Help clients with UI improvements and app deployment.</li>
-              </ul>
+          <li class="job">
+            <div class="job__main">
+              <h3 class="job__role">Freelance Web &amp; App Developer</h3>
+              <p class="job__org">Fiverr and Upwork</p>
+              <p class="job__desc">Websites and small-business apps for clients, including UI improvements, deployment and basic cloud hosting.</p>
             </div>
+            <p class="job__date">2024 — Present</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- About + education + certifications -->
-    <section class="section" id="about" aria-labelledby="about-title">
+    <!-- Skills -->
+    <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow">04 / about</p>
-            <h2 class="section__title" id="about-title">About me</h2>
-          </div>
-        </div>
-        <div class="about">
-          <figure class="about__photo is-empty">
-            <!-- To add a photo: save it as assets/img/profile.jpg (4:5 ratio), add
-                 <img src="assets/img/profile.jpg" alt="Portrait of Umair Aslam" width="600" height="750">
-                 here and remove the is-empty class above. -->
-            <span class="about__monogram" aria-hidden="true">UA</span>
-            <figcaption>Faisalabad, Pakistan · UTC+5</figcaption>
-          </figure>
-          <div class="about__copy">
-            <p class="about__lead">
-              I started in pre-medical sciences and switched to technology at university.
-              Since then I have worked on three things that keep feeding each other: Flutter apps,
-              the cloud and container setups that run them, and the networks underneath.
-            </p>
-            <p>
-              Four internships so far have taken me from building Flutter features at Systems Limited and Klash,
-              through rotations in a corporate IT department at Ibrahim Fibres, to provisioning resources on AWS,
-              Azure and GCP at HashX. Alongside my degree I have freelanced on Fiverr and Upwork since 2024.
-            </p>
-            <p>
-              I am working toward a Cloud and DevOps engineering role, and I am open to internships,
-              junior positions and freelance work.
-            </p>
-
-            <div class="about__facts">
-              <div class="fact">
-                <h3 class="fact__title">Education</h3>
-                <dl>
-                  <div><dt>BS Information Technology</dt><dd>The University of Faisalabad · 2023 — 2027 (final year)</dd></div>
-                  <div><dt>FSc Pre-Medical</dt><dd>KIPS College, Faisalabad · 2021 — 2023</dd></div>
-                </dl>
-                <p class="fact__small">Coursework: Computer Networks, Database Systems, Python and C++ Programming, Mobile Application Development.</p>
-              </div>
-              <div class="fact">
-                <h3 class="fact__title">Languages</h3>
-                <p>English and Urdu</p>
-                <h3 class="fact__title fact__title--spaced">Focus</h3>
-                <p>Cloud &amp; DevOps engineering, Flutter apps</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <h3 class="subhead" id="certifications">Certifications</h3>
-        <ul class="certs">
-          <li class="cert">
-            <p class="cert__date">Jul 2026</p>
-            <p class="cert__name">DEV WEEKEND, Cloud and AI Bootcamp</p>
-            <p class="cert__issuer">AWS Student Builder Group, Quaid-i-Azam University</p>
-          </li>
-          <li class="cert">
-            <p class="cert__date">Nov 2026</p>
-            <p class="cert__name">Supervised Learning with scikit-learn</p>
-            <p class="cert__issuer">DataCamp</p>
-          </li>
-          <li class="cert">
-            <p class="cert__date">Jul 2026</p>
-            <p class="cert__name">Technical Support Fundamentals</p>
-            <p class="cert__issuer">Google, via Coursera</p>
-          </li>
-          <li class="cert">
-            <p class="cert__date">May 2026</p>
-            <p class="cert__name">Practical Live Bug Bounty and Pentesting Workshop</p>
-            <p class="cert__issuer">Center for Cyber Security and Digital Forensics</p>
-          </li>
-        </ul>
+        <header class="section__head">
+          <h2 class="section__title" id="skills-title">Skills</h2>
+          <p class="section__note">Tools I've used in real projects. The number shows how many projects use each one.</p>
+        </header>
+        <div class="skills" id="skills-list"></div>
       </div>
     </section>
 
-    <!-- Services -->
-    <section class="section" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow">05 / services</p>
-            <h2 class="section__title" id="services-title">What I can help with</h2>
-          </div>
+    <!-- About -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container about">
+        <div class="about__text">
+          <h2 class="section__title" id="about-title">About</h2>
+          <p>
+            I started in pre-medical sciences and switched to technology at university. Since then I've
+            focused on three things that keep feeding each other: building apps in Flutter, running them
+            on containers and the cloud, and understanding the networks underneath.
+          </p>
+          <p>
+            I like work where I can own something end to end, from the first screen to the pipeline that
+            ships it. I'm looking for Cloud, DevOps and Flutter roles, and I'm open to freelance projects.
+          </p>
         </div>
-        <div class="services">
-          <article class="service">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-            <h3>Flutter apps</h3>
-            <p>Cross-platform apps for Android, iOS and web with Firebase or REST backends, from screens to store-ready builds.</p>
-          </article>
-          <article class="service">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.6 1.5A4 4 0 0 1 17.5 18H7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-            <h3>Docker and cloud deployment</h3>
-            <p>Containerizing an app, writing a Compose stack, and deploying it on AWS with sensible networking and access control.</p>
-          </article>
-          <article class="service">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <h3>Monitoring and CI</h3>
-            <p>GitHub Actions pipelines for tests and images, plus uptime checks and Grafana dashboards so you know when something breaks.</p>
-          </article>
-          <article class="service">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2.5 8.5h19M8 13l-2 1.8L8 16.5M16 13l2 1.8-2 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <h3>Websites</h3>
-            <p>Fast static sites and WordPress builds, hosted on Vercel, S3 and CloudFront or a regular host.</p>
-          </article>
+        <div class="about__side">
+          <div class="info">
+            <h3 class="info__title">Education</h3>
+            <dl class="info__list">
+              <div><dt>BS Information Technology</dt><dd>The University of Faisalabad · 2023 — 2027</dd></div>
+              <div><dt>FSc Pre-Medical</dt><dd>KIPS College · 2021 — 2023</dd></div>
+            </dl>
+          </div>
+          <div class="info">
+            <h3 class="info__title">Certifications</h3>
+            <dl class="info__list">
+              <div><dt>Cloud and AI Bootcamp</dt><dd>AWS Student Builder Group, QAU · 2026</dd></div>
+              <div><dt>Supervised Learning with scikit-learn</dt><dd>DataCamp · 2026</dd></div>
+              <div><dt>Technical Support Fundamentals</dt><dd>Google, Coursera · 2026</dd></div>
+              <div><dt>Bug Bounty &amp; Pentesting Workshop</dt><dd>CCSDF · 2026</dd></div>
+            </dl>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="contact">
-          <div class="contact__intro">
-            <p class="eyebrow">06 / contact</p>
-            <h2 class="contact__title" id="contact-title">Let's build something.</h2>
-            <p class="contact__text">Have a role, an internship or a project in mind? I usually reply within a day.</p>
-            <button class="copy" type="button" data-copy="umairanxari935@gmail.com">
-              <span class="copy__text">umairanxari935@gmail.com</span>
-              <span class="copy__hint">Copy</span>
-            </button>
-            <ul class="contact__links">
-              <li><span>Phone</span><a href="tel:+923236075607">+92 323 6075607</a></li>
-              <li><span>LinkedIn</span><a href="https://linkedin.com/in/umair-aslam935" target="_blank" rel="noopener">umair-aslam935</a></li>
-              <li><span>GitHub</span><a href="https://github.com/umair935" target="_blank" rel="noopener">umair935</a></li>
-              <li><span>Location</span><p>Faisalabad, Pakistan</p></li>
-            </ul>
-          </div>
-          <form class="form" id="contact-form" novalidate>
-            <div class="form__row">
-              <label for="f-name">Name</label>
-              <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
-              <p class="form__error" id="f-name-error"></p>
-            </div>
-            <div class="form__row">
-              <label for="f-email">Email</label>
-              <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
-              <p class="form__error" id="f-email-error"></p>
-            </div>
-            <div class="form__row">
-              <label for="f-message">Message</label>
-              <textarea id="f-message" name="message" rows="5" placeholder="What are you working on?" required></textarea>
-              <p class="form__error" id="f-message-error"></p>
-            </div>
-            <button class="btn btn--primary" type="submit">Send message <span aria-hidden="true">→</span></button>
-            <p class="form__status" id="form-status" role="status"></p>
-          </form>
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <h2 class="contact__title" id="contact-title">Let's work together.</h2>
+        <p class="contact__text">Open to full-time roles, internships and freelance projects. The fastest way to reach me is email.</p>
+        <div class="contact__actions">
+          <a class="btn btn--dark btn--lg" href="mailto:umairanxari935@gmail.com">umairanxari935@gmail.com</a>
+          <button class="btn btn--line btn--lg copy" type="button" data-copy="umairanxari935@gmail.com">Copy email</button>
         </div>
+        <ul class="contact__links">
+          <li><a href="https://linkedin.com/in/umair-aslam935" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/umair935" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="tel:+923236075607">+92 323 6075607</a></li>
+        </ul>
       </div>
     </section>
   </main>
@@ -419,20 +267,19 @@
   <footer class="footer">
     <div class="container footer__inner">
       <p>© <span id="year">2026</span> Umair Aslam</p>
-      <p class="footer__mono">Plain HTML, CSS &amp; JS · deployed on Vercel</p>
       <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 
-  <!-- Project detail -->
+  <!-- Project case study -->
   <div class="project" id="project" role="dialog" aria-modal="true" aria-labelledby="project-title" hidden>
     <div class="project__backdrop" data-close></div>
     <div class="project__panel">
       <div class="project__bar">
-        <button class="project__close" type="button">← Close</button>
+        <button class="project__close" type="button" aria-label="Close">✕</button>
         <div class="project__nav">
-          <button class="project__prev" type="button" aria-label="Previous project">Prev</button>
-          <button class="project__next" type="button" aria-label="Next project">Next</button>
+          <button class="project__prev" type="button">← Previous</button>
+          <button class="project__next" type="button">Next →</button>
         </div>
       </div>
       <div class="project__scroll">
