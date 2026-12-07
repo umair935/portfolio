@@ -1,25 +1,25 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found, Umair Aslam</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <script>
     (function () {
       var t = null;
       try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      t = t === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
 </head>
 <body>
   <main class="notfound">
-    <p class="notfound__code">$ cd /this-page<br>error 404: no such file or directory</p>
+    <p class="notfound__code">404</p>
     <h1>Page not found</h1>
     <p>The page you followed does not exist or has moved. The projects, experience and résumé are all on the home page.</p>
     <p><a class="btn btn--primary" href="/">Go to the home page</a></p>
