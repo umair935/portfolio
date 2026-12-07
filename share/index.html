@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Share images</title><meta name="robots" content="noindex"></head>
+<body style="font:16px system-ui;padding:24px">
+<p id="s">Loading…</p>
+<script>
+const set = new URLSearchParams(location.search).get('set');
+const names = ['1-poster.jpg','2-screen.jpg','3-screen.jpg','4-screen.jpg','5-screen.jpg','6-screen.jpg'];
+(async () => {
+  const files = [];
+  for (const n of names) {
+    const r = await fetch(`${set}/${n}`);
+    files.push({ name: `${set}-${n}`, type: 'image/jpeg', buf: await r.arrayBuffer() });
+  }
+  if (window.opener) {
+    window.opener.postMessage({ kind: 'share-files', set, files }, '*', files.map(f => f.buf));
+    document.getElementById('s').textContent = 'Sent ' + files.length + ' images.';
+    setTimeout(() => window.close(), 800);
+  } else {
+    document.getElementById('s').textContent = 'No opener window.';
+  }
+})();
+</script>
+</body></html>
