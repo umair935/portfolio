@@ -63,19 +63,31 @@
     for (var i = 0; i < projects.length; i++) if (projects[i].slug === slug) return i;
     return -1;
   }
+  function diagramHtml(nodes, max) {
+    var list = max && nodes.length > max ? nodes.slice(0, max) : nodes;
+    return '<span class="diagram" aria-hidden="true">' + list.map(function (n, i) {
+      return (i ? '<span class="diagram__arrow"></span>' : '') + '<span class="diagram__node">' + esc(n) + '</span>';
+    }).join('') + '</span>';
+  }
+
+  var factProjects = $('#fact-projects');
+  if (factProjects && projects.length) factProjects.textContent = projects.length;
+
   var featured = FEATURED.map(bySlug).filter(function (i) { return i !== -1; });
   $('#featured').innerHTML = featured.map(function (i) {
     var p = projects[i];
-    var links = [];
-    if (p.repo) links.push('<span>Code ↗</span>');
-    if (p.live) links.push('<span>Live ↗</span>');
-    return '<button class="feature" type="button" data-slug="' + p.slug + '">' +
-      '<span class="feature__meta"><span class="feature__area">' + esc(areaNames[p.area] || p.area) + '</span><span>' + esc(p.year) + '</span></span>' +
-      '<span class="feature__title">' + esc(p.title) + '</span>' +
-      '<span class="feature__summary">' + esc(p.summary) + '</span>' +
-      '<span class="feature__stack">' + p.stack.slice(0, 5).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</span>' +
-      '<span class="feature__foot"><span class="feature__cta">Read case study <span aria-hidden="true">→</span></span>' +
-      '<span class="feature__links">' + links.join('') + '</span></span>' +
+    var visual = p.diagram ? diagramHtml(p.diagram, 6) : diagramHtml(p.stack.slice(0, 4));
+    return '<button class="feature" type="button" data-slug="' + p.slug + '" aria-label="' + esc(p.title) + ', read case study">' +
+      '<span class="feature__visual">' + visual + '</span>' +
+      '<span class="feature__body">' +
+        '<span class="feature__meta"><span class="feature__area">' + esc(areaNames[p.area] || p.area) + '</span><span>' + esc(p.year) + '</span></span>' +
+        '<span class="feature__title">' + esc(p.title) + '</span>' +
+        '<span class="feature__summary">' + esc(p.summary) + '</span>' +
+        '<span class="feature__foot">' +
+          '<span class="feature__stack">' + p.stack.slice(0, 4).map(function (s) { return '<span class="tag">' + esc(s) + '</span>'; }).join('') + '</span>' +
+          '<span class="feature__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+        '</span>' +
+      '</span>' +
     '</button>';
   }).join('');
 
@@ -129,11 +141,10 @@
   /* ---------- Skills ---------- */
   function uses(skill) { return projects.filter(function (p) { return p.stack.indexOf(skill) !== -1; }).length; }
   $('#skills-list').innerHTML = (window.SKILLS || []).map(function (g) {
-    var items = g.items.map(function (s) { return { name: s, n: uses(s) }; })
-      .sort(function (a, b) { return b.n - a.n; })
-      .slice(0, 6);
-    return '<div class="skill-group"><h3>' + esc(g.group) + '</h3><ul>' +
-      items.map(function (it) { return '<li>' + esc(it.name) + (it.n ? '<span>' + it.n + '</span>' : '') + '</li>'; }).join('') +
+    var items = g.items.map(function (s, i) { return { name: s, n: uses(s), i: i }; })
+      .sort(function (a, b) { return b.n - a.n || a.i - b.i; });
+    return '<div class="skill-group"><h3>' + esc(g.group) + '<span>' + items.length + '</span></h3><ul>' +
+      items.map(function (it) { return '<li>' + esc(it.name) + '</li>'; }).join('') +
       '</ul></div>';
   }).join('');
 
@@ -168,22 +179,22 @@
     if (p.note) links += '<span class="p-note">' + esc(p.note) + '</span>';
 
     var sections = [
-      ['The problem', '<p>' + esc(p.problem) + '</p>'],
-      ['The solution', '<p>' + esc(p.solution) + '</p>']
+      ['Problem', '<p>' + esc(p.problem) + '</p>'],
+      ['Solution', '<p>' + esc(p.solution) + '</p>'],
+      ['Features', '<ul>' + p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>'],
+      ['My role', '<p>' + esc(p.role) + '</p>'],
+      ['Stack', '<div class="p-stack">' + p.stack.map(function (s) { return '<span class="tag">' + esc(s) + '</span>'; }).join('') + '</div>']
     ];
-    if (p.diagram) sections.push(['How it fits together', '<div class="flow">' + p.diagram.map(function (n, i) {
-      return (i ? '<span class="flow__arrow" aria-hidden="true">→</span>' : '') + '<span class="flow__node">' + esc(n) + '</span>';
-    }).join('') + '</div>']);
-    sections.push(['Key features', '<ul>' + p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>']);
-    sections.push(['My role', '<p>' + esc(p.role) + '</p>']);
-    sections.push(['Tech stack', '<div class="p-stack">' + p.stack.map(function (s) { return '<span class="tag">' + esc(s) + '</span>'; }).join('') + '</div>']);
+    var diagram = p.diagram
+      ? '<div class="p-diagram" role="img" aria-label="Architecture: ' + esc(p.diagram.join(' to ')) + '">' + diagramHtml(p.diagram) + '</div>'
+      : '';
 
     body.innerHTML =
-      '<p class="p-meta"><b>' + esc(areaNames[p.area] || '') + '</b> · ' + esc(p.year) + ' · ' + esc(p.kind) + '</p>' +
+      '<p class="p-meta">' + esc(areaNames[p.area] || '') + ' · ' + esc(p.year) + ' · ' + esc(p.kind) + '</p>' +
       '<h2 class="p-title" id="project-title">' + esc(p.title) + '</h2>' +
       '<p class="p-lead">' + esc(p.summary) + '</p>' +
-      '<div class="p-links">' + links + '</div>' + media +
-      sections.map(function (s) { return '<section class="p-section"><h3>' + s[0] + '</h3>' + s[1] + '</section>'; }).join('');
+      '<div class="p-links">' + links + '</div>' + diagram + media +
+      '<div class="p-sections">' + sections.map(function (s) { return '<section class="p-section"><h3>' + s[0] + '</h3><div>' + s[1] + '</div></section>'; }).join('') + '</div>';
     document.title = p.title + ', Umair Aslam';
   }
 
@@ -251,12 +262,13 @@
   $all('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var v = btn.getAttribute('data-copy');
-      var label = btn.textContent;
+      var labelEl = $('.copy__label', btn) || btn;
+      var label = labelEl.textContent;
       if (!navigator.clipboard) { window.location.href = 'mailto:' + v; return; }
       navigator.clipboard.writeText(v).then(function () {
         btn.classList.add('is-copied');
-        btn.textContent = 'Copied ✓';
-        setTimeout(function () { btn.classList.remove('is-copied'); btn.textContent = label; }, 1800);
+        labelEl.textContent = 'Copied to clipboard';
+        setTimeout(function () { btn.classList.remove('is-copied'); labelEl.textContent = label; }, 1800);
       });
     });
   });
