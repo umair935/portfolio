@@ -66,7 +66,6 @@ window.PROJECTS = [
     role: 'Designed and built the whole app: data model, pages, demo data and CI.',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'GitHub Actions'],
     diagram: ['Company challenge', 'Student team', 'Supervisor review', 'Workspace', 'Marketplace'],
-    repo: 'https://github.com/umair935/projectbridge-pakistan',
     live: 'https://projectbridge-pakistan.vercel.app'
   },
   {

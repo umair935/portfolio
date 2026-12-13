@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal portfolio of Umair Aslam, Flutter and cloud developer.
+Personal portfolio of Umair Aslam, cloud and Flutter developer.
 
 **Live:** https://umair935-portfolio.vercel.app
 
@@ -9,14 +9,14 @@ Personal portfolio of Umair Aslam, Flutter and cloud developer.
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
 
-## Highlights
+## What is on the site
 
-- Clean, minimal design with a light theme by default and an optional dark theme
-- Four featured projects, plus a filterable list of every project
-- Each project opens a case study (problem, solution, architecture, features, role, stack) that you can link to directly, e.g. `/#/work/pingboard`
-- Experience, skills (with how many projects use each tool), education, certifications and contact
-- Keyboard accessible, respects reduced motion, responsive down to small phones
-- No framework and no build step: plain HTML, CSS and JavaScript
+- Featured projects and a list of all projects that can be filtered by area
+- A case study page for each project (problem, approach, architecture, features, my role, stack) with its own link, for example `/#/work/pingboard`
+- Experience, skills, education, certifications and contact details
+- Light and dark themes, keyboard navigation, reduced motion support and a layout that works on small phones
+
+It is plain HTML, CSS and JavaScript with no framework and no build step.
 
 ## Structure
 
