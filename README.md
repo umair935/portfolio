@@ -49,3 +49,7 @@ python -m http.server 8000
 ## Deployment
 
 Static site on Vercel. Every push to `main` deploys to production; other branches get preview URLs.
+
+## License
+
+MIT
