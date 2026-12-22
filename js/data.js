@@ -476,7 +476,7 @@ window.PROJECTS = [
     role: 'Built the pipeline and the dashboard.',
     stack: ['Python', 'scikit-learn', 'XGBoost', 'Streamlit'],
     diagram: ['Synthetic data', 'Preprocessing', 'Model comparison', 'Streamlit dashboard'],
-    note: 'Repository not public yet.'
+    repo: 'https://github.com/umair935/student-dropout-predictor'
   },
   {
     slug: 'tuf-network',
